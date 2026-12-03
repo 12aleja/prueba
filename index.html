@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tropical Costa · Gestión</title>
+<style>
+:root{--bg:#fbf7ef;--card:#fff;--tx:#2a2a22;--mu:#7a7a6a;--bd:#e6dfcf;--g:#2e7d4f;--o:#e8833a;--r:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d18;--card:#262920;--tx:#ece8da;--mu:#a19e8c;--bd:#3a3d30;--g:#5cc08a;--o:#f09a57;--r:#e8695c}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px 16px 0;max-width:1000px;margin:auto}
+h1{margin:0;font-size:22px}h1 span{color:var(--g)}h2{font-size:17px;margin:0 0 10px}
+nav{display:flex;gap:4px;margin:12px 0;overflow-x:auto}
+nav button{flex:1;padding:10px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+main{max-width:1000px;margin:auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
+input,select{padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;min-width:0}
+.btn{padding:9px 14px;border:0;border-radius:6px;background:var(--g);color:#fff;font:inherit;cursor:pointer}
+.btn.s{background:var(--bd);color:var(--tx)}.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:12px;color:var(--mu);font-weight:600}td.n,th.n{text-align:right}
+td input{width:90px}td input.w{width:150px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kp div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.kp b{display:block;font-size:20px}.kp small{color:var(--mu)}
+.pos{color:var(--g)}.neg,.low{color:var(--r)}.low{font-weight:700}
+.tab{display:none}.tab.on{display:block}
+.lg{display:flex;gap:14px;font-size:13px;margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+svg text{fill:var(--mu);font-size:11px}
+.hl td{background:color-mix(in srgb,var(--g) 12%,transparent)}
+</style></head><body>
+<header><h1>🍍 Tropical <span>Costa</span></h1><nav id="nav"></nav></header>
+<main>
+<section class="tab" id="t0">
+ <div class="kp" id="kc"></div>
+ <div class="card"><h2>Registrar venta</h2><div class="row">
+  <label>Fecha<input type="date" id="vd"></label>
+  <label>Fruta<select id="vf"></select></label>
+  <label>Kilos<input type="number" id="vk" min="0" step="0.1" value="1" style="width:90px"></label>
+  <label>€/kg<input type="number" id="vp" step="0.01" style="width:90px"></label>
+  <label>Total<input id="vt" readonly style="width:90px"></label>
+  <button class="btn" id="vb">Añadir venta</button></div><p id="vm" class="low"></p></div>
+ <div class="card"><h2>Últimas ventas</h2><div class="tw"><table id="vl"></table></div></div>
+</section>
+<section class="tab" id="t1">
+ <div class="card"><h2>Productos, precios, proveedores y existencias</h2>
+ <div class="tw"><table id="pl"></table></div><br>
+ <button class="btn s" id="pa">+ Añadir fruta</button></div>
+</section>
+<section class="tab" id="t2">
+ <div class="card"><h2>Registrar compra</h2><div class="row">
+  <label>Fecha<input type="date" id="cd"></label>
+  <label>Fruta<select id="cf"></select></label>
+  <label>Kilos<input type="number" id="ck" min="0" step="0.1" value="10" style="width:90px"></label>
+  <label>€/kg<input type="number" id="cp" step="0.01" style="width:90px"></label>
+  <label>Total<input id="ct" readonly style="width:90px"></label>
+  <button class="btn" id="cb">Añadir compra</button></div></div>
+ <div class="card"><h2>Compras registradas</h2><div class="tw"><table id="cl"></table></div></div>
+</section>
+<section class="tab" id="t3">
+ <div class="card"><h2>Balance 2026</h2><div class="tw"><table id="bl"></table></div></div>
+ <div class="card"><h2>Ventas vs. compras</h2>
+  <div class="lg"><span><i style="background:var(--g)"></i>Ventas</span><span><i style="background:var(--o)"></i>Compras</span></div>
+  <div class="tw"><div id="ch"></div></div></div>
+ <div class="card"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">Resumen por fruta</h2>
+  <label>Mes<select id="ms"></select></label></div>
+  <div class="tw"><table id="rf"></table></div></div>
+ <button class="btn s" id="rs">Restaurar datos de ejemplo</button>
+</section>
+</main>
+<script>
+const M=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const $=s=>document.querySelector(s),eur=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),kg=n=>(+n.toFixed(1)).toLocaleString('es-ES');
+const KEY='tropicalcosta2026';
+function seed(){
+ const fr=[[1,'Mango',3.9,2.4,'Frutas Axarquía'],[2,'Aguacate',4.5,2.9,'Subtropicales Motril'],[3,'Chirimoya',4.2,2.6,'Cooperativa Costa Tropical'],[4,'Plátano',2.1,1.3,'Plátanos de Canarias'],[5,'Papaya',3.8,2.3,'Importaciones Sol'],[6,'Piña',2.5,1.5,'Importaciones Sol'],[7,'Maracuyá',6,3.8,'Subtropicales Motril'],[8,'Lima',3.2,1.9,'Frutas Axarquía']].map(a=>({id:a[0],n:a[1],pv:a[2],pc:a[3],pr:a[4],s0:0,min:5}));
+ const P=id=>fr.find(f=>f.id==id);let k=0;
+ const v=[["2026-01-08",1,6],["2026-01-15",2,8],["2026-02-05",3,5],["2026-02-19",4,12],["2026-03-04",5,4],["2026-03-18",6,9],["2026-04-02",7,3],["2026-04-16",8,6],["2026-05-07",1,10],["2026-05-21",2,12],["2026-06-04",4,15],["2026-06-18",6,11],["2026-07-02",1,14],["2026-07-16",5,7],["2026-08-06",8,9],["2026-08-20",4,16],["2026-09-03",3,6],["2026-09-17",2,10],["2026-10-01",3,8],["2026-10-15",7,4],["2026-11-05",2,13],["2026-11-12",1,9],["2026-11-19",3,7],["2026-11-24",4,14]].map(a=>({id:++k,d:a[0],f:a[1],kg:a[2],p:P(a[1]).pv}));
+ const c=[["2026-01-02",1,20],["2026-01-03",2,20],["2026-02-01",3,15],["2026-02-02",4,30],["2026-03-02",5,12],["2026-03-03",6,20],["2026-04-01",7,10],["2026-04-02",8,15],["2026-05-04",1,20],["2026-05-05",2,25],["2026-06-01",4,35],["2026-07-01",1,20],["2026-08-03",8,15],["2026-09-01",3,20],["2026-10-05",2,15]].map(a=>({id:++k,d:a[0],f:a[1],kg:a[2],p:P(a[1]).pc}));
+ return{fr,v,c,nid:100};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.fr)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const F=id=>S.fr.find(f=>f.id==id)||{n:'(borrada)',pv:0,pc:0,pr:''};
+const nid=()=>++S.nid;
+const today=()=>new Date().toISOString().slice(0,10);
+const sum=(a,fn)=>a.reduce((t,x)=>t+fn(x),0);
+const mo=r=>+r.d.slice(5,7)-1,yr=r=>r.d.slice(0,4)=='2026';
+const stock=(f,upTo)=>f.s0+sum(S.c.filter(r=>r.f==f.id&&(upTo==null||r.d<=upTo)),r=>r.kg)-sum(S.v.filter(r=>r.f==f.id&&(upTo==null||r.d<=upTo)),r=>r.kg);
+
+// Tabs
+const names=['Caja','Productos','Compras','Balance mensual'];
+$('#nav').innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+function tab(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',i==j));document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('on',i==j));render()}
+$('#nav').onclick=e=>{if(e.target.dataset.i)tab(+e.target.dataset.i)};
+
+function opts(sel){const v=$(sel).value;$(sel).innerHTML=S.fr.map(f=>`<option value="${f.id}">${f.n}</option>`).join('');if(v)$(sel).value=v}
+function sync(t){ // precio automático
+ const f=F($(t+'f').value);if(!$(t+'p').dataset.m)$(t+'p').value=t=='#v'?f.pv:f.pc;
+ $(t+'t').value=eur((+$(t+'k').value||0)*(+$(t+'p').value||0));}
+['#v','#c'].forEach(t=>{
+ $(t+'f').onchange=()=>{$(t+'p').dataset.m='';sync(t)};
+ $(t+'k').oninput=()=>sync(t);$(t+'p').oninput=e=>{e.target.dataset.m=1;sync(t)};
+});
+function add(t,arr){
+ const k=+$(t+'k').value,p=+$(t+'p').value;if(!(k>0))return false;
+ S[arr].push({id:nid(),d:$(t+'d').value||today(),f:+$(t+'f').value,kg:k,p});save();$(t+'p').dataset.m='';return true}
+$('#vb').onclick=()=>{
+ const f=F($('#vf').value),k=+$('#vk').value;
+ $('#vm').textContent='';
+ if(stock(f)<k)$('#vm').textContent=`Aviso: solo quedan ${kg(stock(f))} kg de ${f.n}. Venta registrada igualmente.`;
+ const m=$('#vm').textContent;if(add('#v','v')){render();$('#vm').textContent=m}};
+$('#cb').onclick=()=>{if(add('#c','c'))render()};
+
+function listado(el,arr,col){
+ const rows=[...S[arr]].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).slice(0,arr=='v'?60:80);
+ $(el).innerHTML=`<tr><th>Fecha</th><th>Fruta</th>${col?'<th>Proveedor</th>':''}<th class="n">Kg</th><th class="n">€/kg</th><th class="n">Total</th><th></th></tr>`+
+ rows.map(r=>`<tr><td>${r.d.split('-').reverse().join('/')}</td><td>${F(r.f).n}</td>${col?`<td>${F(r.f).pr}</td>`:''}<td class="n">${kg(r.kg)}</td><td class="n">${eur(r.p)}</td><td class="n">${eur(r.kg*r.p)}</td><td><button class="x" data-a="${arr}" data-id="${r.id}" title="Borrar">✕</button></td></tr>`).join('');
+}
+document.body.addEventListener('click',e=>{const b=e.target.closest('.x');if(!b||!b.dataset.a)return;
+ if(!confirm('¿Borrar este registro?'))return;
+ S[b.dataset.a]=S[b.dataset.a].filter(r=>r.id!=b.dataset.id);save();render()});
+
+function prods(){
+ $('#pl').innerHTML='<tr><th>Fruta</th><th>Proveedor</th><th class="n">Venta €/kg</th><th class="n">Compra €/kg</th><th class="n">Stock inicial</th><th class="n">Aviso mín.</th><th class="n">Stock actual</th><th class="n">Valor stock</th></tr>'+
+ S.fr.map(f=>{const s=stock(f);return`<tr><td><input class="w" value="${f.n}" data-f="${f.id}" data-k="n"></td><td><input class="w" value="${f.pr}" data-f="${f.id}" data-k="pr"></td>`+
+ ['pv','pc','s0','min'].map(k=>`<td class="n"><input type="number" step="0.01" value="${f[k]}" data-f="${f.id}" data-k="${k}"></td>`).join('')+
+ `<td class="n ${s<f.min?'low':''}">${kg(s)} kg${s<f.min?' ⚠':''}</td><td class="n">${eur(Math.max(s,0)*f.pc)}</td></tr>`}).join('');
+}
+$('#pl').onchange=e=>{const i=e.target.dataset;if(!i.f)return;const f=F(i.f);f[i.k]=['n','pr'].includes(i.k)?e.target.value:+e.target.value;save();render()};
+$('#pa').onclick=()=>{const n=prompt('Nombre de la nueva fruta');if(n){S.fr.push({id:nid(),n,pv:0,pc:0,pr:'',s0:0,min:5});save();render()}};
+
+function caja(){
+ const t=today(),vs=S.v.filter(r=>r.d==t),m=t.slice(0,7),vm=S.v.filter(r=>r.d.slice(0,7)==m);
+ const bajo=S.fr.filter(f=>stock(f)<f.min).length;
+ $('#kc').innerHTML=`<div><small>Ventas de hoy</small><b>${eur(sum(vs,r=>r.kg*r.p))}</b></div><div><small>Ventas del mes</small><b>${eur(sum(vm,r=>r.kg*r.p))}</b></div><div><small>Kilos vendidos (mes)</small><b>${kg(sum(vm,r=>r.kg))} kg</b></div><div><small>Frutas con poco stock</small><b class="${bajo?'low':''}">${bajo}</b></div>`;
+}
+
+function balance(){
+ const ms=+$('#ms').value,B=M.map((_,i)=>{const v=sum(S.v.filter(r=>yr(r)&&mo(r)==i),r=>r.kg*r.p),c=sum(S.c.filter(r=>yr(r)&&mo(r)==i),r=>r.kg*r.p);return{v,c,m:v-c}});
+ const T={v:sum(B,b=>b.v),c:sum(B,b=>b.c),m:sum(B,b=>b.m)};
+ const cl=n=>n<0?'neg':'pos';
+ $('#bl').innerHTML='<tr><th>Mes</th><th class="n">Ventas</th><th class="n">Compras</th><th class="n">Margen</th></tr>'+
+ B.map((b,i)=>`<tr class="${i==ms?'hl':''}"><td>${M[i]}</td><td class="n">${eur(b.v)}</td><td class="n">${eur(b.c)}</td><td class="n ${cl(b.m)}">${eur(b.m)}</td></tr>`).join('')+
+ `<tr><th>Total 2026</th><th class="n">${eur(T.v)}</th><th class="n">${eur(T.c)}</th><th class="n ${cl(T.m)}">${eur(T.m)}</th></tr>`;
+ // gráfico SVG
+ const W=720,H=240,L=46,Bt=26,mx=Math.max(100,...B.map(b=>Math.max(b.v,b.c))),top=Math.ceil(mx/100)*100,bw=(W-L)/12;
+ let g='';for(let i=0;i<=4;i++){const y=H-Bt-(H-Bt-10)*i/4;g+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${Math.round(top*i/4)}€</text>`}
+ B.forEach((b,i)=>{const x=L+i*bw,h=v=>(H-Bt-10)*v/top;
+  g+=`<rect x="${x+bw*.15}" y="${H-Bt-h(b.v)}" width="${bw*.32}" height="${h(b.v)}" fill="var(--g)" rx="2"><title>${M[i]} ventas: ${eur(b.v)}</title></rect><rect x="${x+bw*.5}" y="${H-Bt-h(b.c)}" width="${bw*.32}" height="${h(b.c)}" fill="var(--o)" rx="2"><title>${M[i]} compras: ${eur(b.c)}</title></rect><text x="${x+bw/2}" y="${H-8}" text-anchor="middle" ${i==ms?'style="font-weight:700"':''}>${M[i].slice(0,3)}</text>`});
+ $('#ch').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="min-width:560px;width:100%">${g}</svg>`;
+ // resumen fruta
+ const fin='2026-'+String(ms+1).padStart(2,'0')+'-31',pm=r=>yr(r)&&mo(r)==ms;
+ $('#rf').innerHTML='<tr><th>Fruta</th><th class="n">Kg vendidos</th><th class="n">Ventas</th><th class="n">Kg comprados</th><th class="n">Compras</th><th class="n">Margen</th><th class="n">Stock fin de mes</th></tr>'+
+ S.fr.map(f=>{const v=S.v.filter(r=>r.f==f.id&&pm(r)),c=S.c.filter(r=>r.f==f.id&&pm(r)),tv=sum(v,r=>r.kg*r.p),tc=sum(c,r=>r.kg*r.p);
+ return`<tr><td>${f.n}</td><td class="n">${kg(sum(v,r=>r.kg))}</td><td class="n">${eur(tv)}</td><td class="n">${kg(sum(c,r=>r.kg))}</td><td class="n">${eur(tc)}</td><td class="n ${cl(tv-tc)}">${eur(tv-tc)}</td><td class="n">${kg(stock(f,fin))} kg</td></tr>`}).join('');
+}
+$('#ms').innerHTML=M.map((m,i)=>`<option value="${i}">${m} 2026</option>`).join('');$('#ms').value=Math.min(new Date().getMonth(),11);
+$('#ms').onchange=balance;
+$('#rs').onclick=()=>{if(confirm('Se borrarán tus datos y volverán los de ejemplo. ¿Continuar?')){S=seed();save();render()}};
+
+function render(){
+ ['#vf','#cf'].forEach(opts);$('#vd').value=$('#vd').value||today();$('#cd').value=$('#cd').value||today();sync('#v');sync('#c');
+ caja();listado('#vl','v',false);prods();listado('#cl','c',true);balance();
+}
+tab(0);
+</script></body></html>
